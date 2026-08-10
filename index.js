@@ -80,6 +80,26 @@ app.post("/api/notes", (request, response) => {
   response.json(note);
 });
 
+app.patch("/api/notes/:id", (request, response) => {
+  const id = request.params.id;
+  const body = request.body;
+
+  console.log("Request body:", body);
+  const noteIndex = notes.findIndex((note) => note.id === id);
+  if (noteIndex === -1) {
+    return response.status(404).end();
+  }
+
+  const updatedNote = {
+    ...notes[noteIndex],
+    ...body,
+  };
+
+  notes[noteIndex] = updatedNote;
+
+  response.json(updatedNote);
+});
+
 const PORT = process.env.PORT || 3001;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
